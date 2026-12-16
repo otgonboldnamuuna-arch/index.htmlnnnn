@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="mn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сонсогдоогүй Хүмүүсийн Дуу Хоолой — Нэргүй Захидал & Орон Зай</title>
+
+  <!-- Google Fonts: Inter & Noto Sans Mongolian fallback support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            void: '#050811',
+            abyss: '#0a1124',
+            trench: '#111d3a',
+            sapphire: '#182b56',
+            skywave: '#38bdf8',
+            azure: '#60a5fa',
+          },
+          animation: {
+            'pulse-slow': 'pulseSlow 5s ease-in-out infinite',
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.35s ease-out forwards',
+          },
+          keyframes: {
+            pulseSlow: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+              '50%': { opacity: '0.85', transform: 'scale(1.04)' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       THEME VARIABLES & CUSTOM DESIGN TOKENS
+       Default: Black (#050811) + Deep Midnight / Dark Blue (#0a1124, #111d3a)
+       Supports: Dark Mode (default), Light Mode, Warm Night Mode
+       ========================================================================= */
+    :root {
+      --bg-primary: #050811;
+      --bg-secondary: #0a1124;
+      --bg-card: rgba(13, 23, 48, 0.78);
+      --bg-card-hover: rgba(19, 34, 70, 0.92);
+      --bg-input: rgba(6, 12, 26, 0.85);
+      --border-subtle: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(96, 165, 250, 0.38);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #60a5fa;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --orb-1: rgba(29, 78, 216, 0.24);
+      --orb-2: rgba(14, 165, 233, 0.16);
+      --brightness-filter: brightness(1);
+    }
+
+    body.theme-light {
+      --bg-primary: #edf3fb;
+      --bg-secondary: #dde8f7;
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --bg-card-hover: rgba(255, 255, 255, 0.98);
+      --bg-input: rgba(241, 245, 249, 0.95);
+      --border-subtle: rgba(30, 64, 175, 0.16);
+      --border-strong: rgba(2, 132, 199, 0.42);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #0284c7;
+      --accent-secondary: #1d4ed8;
+      --accent-glow: rgba(2, 132, 199, 0.18);
+      --orb-1: rgba(59, 130, 246, 0.18);
+      --orb-2: rgba(14, 165, 233, 0.14);
+    }
+
+    body.theme-warm {
+      --bg-primary: #09070d;
+      --bg-secondary: #141024;
+      --bg-card: rgba(24, 19, 43, 0.82);
+      --bg-card-hover: rgba(34, 27, 59, 0.94);
+      --bg-input: rgba(11, 9, 20, 0.88);
+      --border-subtle: rgba(251, 191, 36, 0.18);
+      --border-strong: rgba(245, 158, 11, 0.42);
+      --text-primary: #fef3c7;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #fbbf24;
+      --accent-secondary: #60a5fa;
+      --accent-glow: rgba(251, 191, 36, 0.22);
+      --orb-1: rgba(30, 58, 138, 0.28);
+      --orb-2: rgba(217, 119, 6, 0.15);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient deep dark-blue background canvas */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 15%, var(--orb-1), transparent 48%),
+        radial-gradient(circle at 85% 22%, var(--orb-2), transparent 45%),
+        linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 55%, var(--bg-primary) 100%);
+      transition: background 0.4s ease;
+    }
+
+    .subtle-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 88%);
+    }
+
+    /* Dynamic Screen Brightness Overlay (controlled by Brightness slider + Notebook Sync) */
+    #brightnessOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      background-color: #02040a;
+      opacity: 0;
+      transition: opacity 0.18s ease, background-color 0.3s ease;
+    }
+
+    /* Glassmorphism surface */
+    .glass-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.3s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-panel:hover {
+      border-color: var(--border-strong);
+    }
+
+    .letter-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.55), 0 0 24px -8px var(--accent-glow);
+    }
+
+    /* Custom Range Sliders for Brightness & Volume */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 12px var(--accent-glow);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 12px var(--accent-glow);
+      cursor: pointer;
+    }
+
+    /* Styled inputs & selects */
+    .studio-input {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .studio-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    /* Audio wave equalizer bars */
+    .wave-bar {
+      width: 4px;
+      border-radius: 999px;
+      background: var(--accent-primary);
+      transition: height 0.2s ease, opacity 0.2s ease;
+    }
+
+    .wave-active .wave-bar:nth-child(1) { animation: eqBounce 0.85s ease-in-out infinite; }
+    .wave-active .wave-bar:nth-child(2) { animation: eqBounce 0.65s ease-in-out 0.15s infinite; }
+    .wave-active .wave-bar:nth-child(3) { animation: eqBounce 0.95s ease-in-out 0.3s infinite; }
+    .wave-active .wave-bar:nth-child(4) { animation: eqBounce 0.72s ease-in-out 0.1s infinite; }
+    .wave-active .wave-bar:nth-child(5) { animation: eqBounce 0.8s ease-in-out 0.25s infinite; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.48);
+    }
+  </style>
+</head>
+<body class="theme-dark selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Ambient Background Layers -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="subtle-grid" aria-hidden="true"></div>
+
+  <!-- Screen Brightness Dimming Overlay (controlled by Brightness Slider 0%-100%) -->
+  <div id="brightnessOverlay" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[80] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       TOP NAVIGATION & ACCOUNT / THEME / AUDIO BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] backdrop-blur-xl bg-[var(--bg-primary)]/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+        <!-- Brand Identity -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500/25 via-blue-600/25 to-indigo-950 border border-sky-400/40 flex items-center justify-center shadow-lg shadow-sky-950/50 group-hover:scale-105 transition-transform">
+            <!-- Inline SVG Voice / Soundwave Icon -->
+            <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0-6 6v3a6 6 0 0 0 12 0V9a6 6 0 0 0-6-6Z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping"></span>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm sm:text-base tracking-tight text-[var(--text-primary)]">
+                Сонсогдоогүй Хүмүүсийн Дуу Хоолой
+              </span>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/25">
+                Нэргүй Орон Зай
+              </span>
+            </div>
+            <p class="text-[11px] text-[var(--text-secondary)] hidden sm:block">
+              Хар ба гүн хөх орон зай • Нэргүй захидал, заавар, санал хүсэлт
+            </p>
+          </div>
+        </a>
+
+        <!-- Quick Section Navigation -->
+        <nav class="hidden xl:flex items-center gap-1 text-xs font-medium">
+          <a href="#controls-section" class="px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-sky-400 hover:bg-sky-500/10 transition">Гэрэл &amp; Дуу</a>
+          <a href="#guide-section" class="px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-sky-400 hover:bg-sky-500/10 transition">Заавар &amp; Видео</a>
+          <a href="#composer-section" class="px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-sky-400 hover:bg-sky-500/10 transition">Захидал Бичих</a>
+          <a href="#letters-feed-section" class="px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-sky-400 hover:bg-sky-500/10 transition">Захидлууд</a>
+          <a href="#feedback-section" class="px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-sky-400 hover:bg-sky-500/10 transition">Санал &amp; Оноо</a>
+        </nav>
+
+        <!-- Right Controls: Points Pill, Quick Theme Toggle, Auth Button -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Points Counter Badge -->
+          <a href="#feedback-section" title="Таны одоогийн оноо" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-panel text-xs font-semibold border-sky-400/30 hover:border-sky-400">
+            <span class="text-amber-400">★</span>
+            <span id="headerPointsValue" class="text-[var(--text-primary)]">25</span>
+            <span class="text-[var(--text-secondary)] hidden sm:inline">оноо</span>
+          </a>
+
+          <!-- Fast Theme Cycle Button -->
+          <button id="quickThemeBtn" type="button" title="Горим солих (Хар Хөх / Цайвар / Дулаан)" class="p-2 rounded-xl glass-panel text-[var(--text-primary)] hover:border-sky-400 transition cursor-pointer" aria-label="Горим солих">
+            <svg id="quickThemeIcon" class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <!-- Login / Account Button (1t: Google / Facebook / iCloud) -->
+          <button id="openAuthModalBtn" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-900/50 transition cursor-pointer">
+            <span id="authProviderDot" class="w-2 h-2 rounded-full bg-emerald-300 hidden"></span>
+            <span id="authBtnLabel">Нэвтрэх</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+
+    <!-- =====================================================================
+         HERO BANNER & LIVE NOTEBOOK / LIGHT / SOUND SYNC BAR (7t)
+         ===================================================================== -->
+    <section class="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-500/15 blur-3xl pointer-events-none animate-pulse-slow"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-blue-700/20 blur-3xl pointer-events-none animate-float-slow"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-medium">
+            <span>●</span>
+            <span>Аюулгүй • Нэргүй • Сонсогдоогүй дуу хоолойд зориулав</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Сонсогдоогүй хүмүүсийн
+            <span class="bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-300 bg-clip-text text-transparent">
+              дуу хоолой
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+            Дотооддоо хадгалж яваа бодол, гэр бүл, хайр сэтгэл, сургууль, ажил амьдрал болон сэтгэл зүйн асуудлаа нэрээ нууцлан хуваалцах тайван орон зай. Гэрэл, дуу, өнгөний тохиргоо болон нөүтбүүкийн холбоос бүгд нэг дороос ажиллана.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#composer-section" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-950/60 transition">
+              <span>✉ Нэргүй захидал бичих</span>
+            </a>
+            <a href="#guide-section" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold glass-panel text-[var(--text-primary)] hover:border-sky-400 transition">
+              <span>▶ Заавар &amp; Бичлэг үзэх</span>
+            </a>
+            <button id="heroAuthTrigger" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl text-sm font-medium border border-[var(--border-strong)] text-sky-300 hover:bg-sky-500/10 transition cursor-pointer">
+              <span>Google / FB / iCloud</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Notebook Light & Sound Sync Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-[var(--bg-input)] border border-[var(--border-subtle)] p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <div>
+                  <h2 class="text-sm font-bold text-[var(--text-primary)]">Нөүтбүүк • Гэрэл • Дуу Холбоос</h2>
+                  <p class="text-[11px] text-[var(--text-secondary)]">Төхөөрөмжийн гэрэл, дуу ба горимын синк</p>
+                </div>
+              </div>
+              <button id="syncNotebookBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30 hover:bg-sky-500/25 transition cursor-pointer">
+                Синк хийх
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+                <div class="text-[var(--text-muted)] mb-1">Нөүтбүүк / Дэлгэц</div>
+                <div id="syncDeviceStatus" class="font-semibold text-emerald-400">Холбогдсон (PC / Web)</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+                <div class="text-[var(--text-muted)] mb-1">Гэрлийн түвшин</div>
+                <div id="syncBrightnessText" class="font-semibold text-sky-400">85% • Хар Хөх</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+                <div class="text-[var(--text-muted)] mb-1">Дууны түвшин</div>
+                <div id="syncVolumeText" class="font-semibold text-blue-400">65% • Идэвхтэй</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+                <div class="text-[var(--text-muted)] mb-1">Хэрэглэгчийн төлөв</div>
+                <div id="syncUserText" class="font-semibold text-amber-300 truncate">Зочин (Нэргүй горим)</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1 text-[11px] text-[var(--text-secondary)]">
+              <span id="syncLastUpdated">Сүүлд синклэсэн: Дөнгөж сая</span>
+              <button id="testLightSoundPulseBtn" type="button" class="text-sky-400 hover:underline font-medium cursor-pointer">
+                Гэрэл &amp; Дуу тест ажиллуулах
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2 & 5: BRIGHTNESS, THEME (DARK / LIGHT / WARM) & VOLUME CONTROLS
+         ===================================================================== -->
+    <section id="controls-section" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Тохиргоо &amp; Мэдрэмж</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+            Гэрэл, Горим (Dark / Light) ба Дууны Удирдлага
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
+          Бүх гулсагч болон товчнууд бодит цагт дэлгэц, дуу болон нөүтбүүкийн төлөвтэй холбогдоно.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Card A: Theme Switcher (Har Dark Blue default, Light Mode, Warm Night) -->
+        <div class="glass-panel rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                  <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                  <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                  <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-[var(--text-primary)]">Өнгө ба Горим</h3>
+                <p id="activeThemeLabel" class="text-xs text-sky-400 font-medium">Хар &amp; Гүн Хөх (Dark Blue)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button data-theme-mode="dark" type="button" class="theme-mode-btn py-2.5 px-2 rounded-xl text-xs font-semibold border border-sky-400 bg-sky-500/20 text-sky-300 transition cursor-pointer">
+              Хар Хөх
+            </button>
+            <button data-theme-mode="light" type="button" class="theme-mode-btn py-2.5 px-2 rounded-xl text-xs font-semibold border border-[var(--border-subtle)] bg-[var(--bg-input)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+              Light Mode
+            </button>
+            <button data-theme-mode="warm" type="button" class="theme-mode-btn py-2.5 px-2 rounded-xl text-xs font-semibold border border-[var(--border-subtle)] bg-[var(--bg-input)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+              Дулаан Шөнө
+            </button>
+          </div>
+          <p class="text-[11px] text-[var(--text-secondary)]">
+            Үндсэн дизайн нь нүдэнд амгалан хар болон гүн хөх өнгөтэй бөгөөд Light Mode болон Дулаан Шөнийн горим руу шууд шилжинэ.
+          </p>
+        </div>
+
+        <!-- Card B: Brightness Control (0% - 100%) -->
+        <div class="glass-panel rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-[var(--text-primary)]">Дэлгэцийн Гэрэл</h3>
+                <p class="text-xs text-[var(--text-secondary)]">Нөүтбүүк &amp; дэлгэцийн гэрэлтэлт</p>
+              </div>
+            </div>
+            <span id="brightnessPercentBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/25">
+              85%
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <input id="brightnessSlider" type="range" min="15" max="100" value="85" class="studio-slider" aria-label="Дэлгэцийн гэрэлтэлт" />
+            <div class="flex justify-between text-[11px] text-[var(--text-muted)]">
+              <button type="button" data-brightness-preset="25" class="hover:text-sky-400 cursor-pointer">25% (Бүүдгэр)</button>
+              <button type="button" data-brightness-preset="60" class="hover:text-sky-400 cursor-pointer">60% (Дунд)</button>
+              <button type="button" data-brightness-preset="100" class="hover:text-sky-400 cursor-pointer">100% (Тод)</button>
+            </div>
+          </div>
+          <p class="text-[11px] text-[var(--text-secondary)]">
+            Гэрлийн түвшинг өөрчлөхөд дэлгэцийн гэрэл болон нөүтбүүкийн төлөвийн самбар зэрэг шинэчлэгдэнэ.
+          </p>
+        </div>
+
+        <!-- Card C: Volume & Web Audio Chime Control (0% - 100%) -->
+        <div class="glass-panel rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <button id="muteToggleBtn" type="button" title="Дуу хаах / нээх" class="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 hover:bg-blue-500/25 transition cursor-pointer">
+                <svg id="volumeIconSvg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+              </button>
+              <div>
+                <h3 class="font-bold text-sm text-[var(--text-primary)]">Дууны Хэмжээ (Volume)</h3>
+                <p id="volumeStatusSubtext" class="text-xs text-[var(--text-secondary)]">Ая, мэдэгдэл ба видеоны дуу</p>
+              </div>
+            </div>
+            <span id="volumePercentBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-500/15 text-blue-300 border border-blue-400/25">
+              65%
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <input id="volumeSlider" type="range" min="0" max="100" value="65" class="studio-slider" aria-label="Дууны хэмжээ" />
+            <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+              <span>0% (Дуугүй)</span>
+              <button id="playTestChimeBtn" type="button" class="text-sky-400 hover:underline font-medium cursor-pointer">
+                ♪ Зөөлөн ая сонсох
+              </button>
+              <span>100%</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-[var(--text-secondary)]">
+            Дууны түвшин нь доорх тайвшруулах ая (Soundscape) болон системээс гарах зөөлөн дохионы хүчийг шууд удирдана.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: GUIDE ("ЗААВАР") + EMBEDDED YOUTUBE VIDEO + AUDIO PLAYER
+         ===================================================================== -->
+    <section id="guide-section" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Хэрэглэх Гарын Авлага</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+            Заавар, YouTube Бичлэг ба Тайвшруулах Дуу
+          </h2>
+        </div>
+        <span class="text-xs text-[var(--text-secondary)]">
+          Алхам алхмаар заавар • Дүрс бичлэг • Амьсгал &amp; Аяны дуу
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Step-by-step Guide (Left 5 cols) -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-[var(--text-primary)]">Ашиглах алхамчилсан заавар</h3>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/25">
+                6 сэдэвт ангилал
+              </span>
+            </div>
+
+            <ol class="space-y-3 text-xs sm:text-sm">
+              <li class="flex gap-3 p-3 rounded-2xl bg-[var(--bg-input)] border border-[var(--border-subtle)]">
+                <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-300 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                <div>
+                  <div class="font-semibold text-[var(--text-primary)]">Нэвтрэх эсвэл нэргүйгээр эхлэх</div>
+                  <p class="text-[var(--text-secondary)] text-xs mt-0.5">Google, Facebook эсвэл iCloud-аар нэвтэрч оноогоо хадгалж болно; мөн нэрээ огт илчлэлгүй шууд бичих боломжтой.</p>
+                </div>
+              </li>
+
+              <li class="flex gap-3 p-3 rounded-2xl bg-[var(--bg-input)] border border-[var(--border-subtle)]">
+                <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-300 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                <div>
+                  <div class="font-semibold text-[var(--text-primary)]">Гэрэл, өнгө ба дуугаа тааруулах</div>
+                  <p class="text-[var(--text-secondary)] text-xs mt-0.5">Хар хөх, Light Mode эсвэл Дулаан горимыг сонгож, дэлгэцийн гэрэл болон дууны хэмжээг нөүтбүүктэйгээ синклээрэй.</p>
+                </div>
+              </li>
+
+              <li class="flex gap-3 p-3 rounded-2xl bg-[var(--bg-input)] border border-[var(--border-subtle)]">
+                <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-300 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                <div>
+                  <div class="font-semibold text-[var(--text-primary)]">6 сэдвээс тохирохыг сонгон захидал илгээх</div>
+                  <p class="text-[var(--text-secondary)] text-xs mt-0.5">Гэр бүл, Хайр, Сургууль, Ажил/Нийгэм, Сэтгэл зүй, Бусад гэсэн тусдаа ангилалд нэргүй захидлаа үлдээнэ.</p>
+                </div>
+              </li>
+
+              <li class="flex gap-3 p-3 rounded-2xl bg-[var(--bg-input)] border border-[var(--border-subtle)]">
+                <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-300 font-bold flex items-center justify-center shrink-0 text-xs">4</span>
+                <div>
+                  <div class="font-semibold text-[var(--text-primary)]">Дэмжлэг үзүүлж, оноо цуглуулах</div>
+                  <p class="text-[var(--text-secondary)] text-xs mt-0.5">Бусдын захидалд зөөлөн хариу бичиж, санал хүсэлт илгээхэд таны оноо (+10, +15, +20) өснө.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Built-in Ambient Soundscape Audio Player (Synced with Master Volume) -->
+          <div class="rounded-2xl bg-gradient-to-br from-sky-950/70 via-[var(--bg-input)] to-blue-950/60 border border-sky-400/25 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold">Тайвшруулах Дуу (Soundscape)</div>
+                <div id="soundscapeTitle" class="text-sm font-bold text-[var(--text-primary)]">Шөнийн Гүн Хөх Давалгаа</div>
+              </div>
+              <!-- Equalizer Bars -->
+              <div id="soundscapeWave" class="flex items-end gap-1 h-6 px-2">
+                <span class="wave-bar h-1.5"></span>
+                <span class="wave-bar h-2.5"></span>
+                <span class="wave-bar h-2"></span>
+                <span class="wave-bar h-3"></span>
+                <span class="wave-bar h-1.5"></span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="toggleSoundscapeBtn" type="button" class="flex-1 py-2 px-3.5 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition cursor-pointer">
+                ▶ Дуу тоглуулах
+              </button>
+              <select id="soundscapeTrackSelect" class="studio-input rounded-xl px-3 py-2 text-xs font-medium cursor-pointer" aria-label="Ая сонгох">
+                <option value="ocean">Шөнийн Давалгаа</option>
+                <option value="rain">Зөөлөн Бороо</option>
+                <option value="meditation">Гүн Амьсгал (432Hz)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded YouTube Video Player (Right 7 cols) -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">YouTube Танилцуулга &amp; Тайвшрал</span>
+              <h3 id="ytVideoTitle" class="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                Сонсогдоогүй Дуу Хоолой — Сэтгэл Зүйн Амгалан Байдал
+              </h3>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" data-yt-id="jfKfPfyJRdk" data-yt-title="Тайван Амралт ба Төвлөрлийн Бичлэг" class="yt-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 cursor-pointer">
+                Бичлэг 1
+              </button>
+              <button type="button" data-yt-id="lFcSrYw-ARY" data-yt-title="Гүн Амьсгал &amp; Тайвшруулах Хөгжим" class="yt-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[var(--bg-input)] text-[var(--text-secondary)] border border-[var(--border-subtle)] hover:text-sky-300 cursor-pointer">
+                Бичлэг 2
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive 16:9 YouTube Embed -->
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-[var(--border-subtle)] shadow-inner">
+            <iframe
+              id="youtubeIframe"
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/jfKfPfyJRdk?rel=0&modestbranding=1"
+              title="Сонсогдоогүй хүмүүсийн дуу хоолой — YouTube бичлэг"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-secondary)] pt-1">
+            <span>Заавар дээрх YouTube бичлэгийг шууд тоглуулж, хажуугийн тоглуулагчаар нэмэлт дуу сонсох боломжтой.</span>
+            <a id="ytExternalLink" href="https://www.youtube.com/watch?v=jfKfPfyJRdk" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-medium shrink-0">
+              YouTube дээр нээх ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: ANONYMOUS LETTER COMPOSER ("НЭРГҮЙ ЗАХИДАЛ")
+         Covers all 6 categories requested:
+         1) Гэр бүлийн асуудал
+         2) Хайрын асуудал
+         3) Сургуулийн асуудал
+         4) Ажлын ба нийгмийн асуудал
+         5) Сэтгэл зүй ба ганцаардал
+         6) Бусад асуудал
+         ===================================================================== -->
+    <section id="composer-section" class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+        <div class="space-y-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Нэргүй Захидал Илгээх</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+            Өөрийн Нэргүй Захидлыг Бичих
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl">
+            Таны жинхэнэ нэр, утас, хаяг шаардагдахгүй. Сэдвээ зөв сонгоод дотоод бодлоо чөлөөтэй бичээрэй. Захидал илгээхэд <strong class="text-sky-400">+15 оноо</strong> нэмэгдэнэ.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-xs font-semibold">
+          <span>🛡</span>
+          <span>100% Нэргүй Хамгаалалт</span>
+        </div>
+      </div>
+
+      <form id="anonymousLetterForm" class="space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Topic Category Selector (6 distinct categories) -->
+          <div>
+            <label for="letterCategory" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+              Асуудлын сэдэв (6 төрөл) *
+            </label>
+            <select id="letterCategory" required class="studio-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+              <option value="family">1. Гэр бүлийн асуудал</option>
+              <option value="love">2. Хайрын асуудал</option>
+              <option value="school">3. Сургуулийн асуудал</option>
+              <option value="work">4. Ажлын ба нийгмийн асуудал</option>
+              <option value="mental">5. Сэтгэл зүй ба ганцаардал</option>
+              <option value="other">6. Бусад асуудал</option>
+            </select>
+          </div>
+
+          <!-- Anonymous Alias / Tag -->
+          <div>
+            <label for="letterAlias" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+              Нэргүй нууц нэр (заавал биш)
+            </label>
+            <input id="letterAlias" type="text" maxlength="32" placeholder="Жнь: Шөнийн зорчигч, Нууц дуу..." class="studio-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <!-- Emotion / Mood Badge -->
+          <div>
+            <label for="letterMood" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+              Одоогийн мэдрэмж
+            </label>
+            <select id="letterMood" class="studio-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+              <option value="Хүнд байна 😔">Хүнд байна 😔</option>
+              <option value="Ганцаардмал 🌙">Ганцаардмал 🌙</option>
+              <option value="Хариулт хайж байна 💭">Хариулт хайж байна 💭</option>
+              <option value="Хөнгөрөхийг хүсэж байна 🌊">Хөнгөрөхийг хүсэж байна 🌊</option>
+              <option value="Итгэл найдвар ✨">Итгэл найдвар ✨</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Letter Title -->
+        <div>
+          <label for="letterTitle" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+            Захидлын гарчиг *
+          </label>
+          <input id="letterTitle" type="text" required maxlength="110" placeholder="Жнь: Гэрийнхэндээ хэлж чадахгүй байгаа үг минь..." class="studio-input w-full rounded-xl px-4 py-2.5 text-sm" />
+        </div>
+
+        <!-- Letter Body -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="letterBody" class="text-xs font-semibold text-[var(--text-secondary)]">
+              Захидлын агуулга *
+            </label>
+            <span id="letterCharCount" class="text-[11px] text-[var(--text-muted)]">0 / 1500 тэмдэгт</span>
+          </div>
+          <textarea id="letterBody" rows="5" required maxlength="1500" placeholder="Энд хэн ч таныг шүүмжлэхгүй. Сэтгэлдээ тээж яваа асуудал, гомдол, эргэлзээ эсвэл хүслээ бичээрэй..." class="studio-input w-full rounded-2xl p-4 text-sm leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer select-none">
+            <input id="letterAllowSupport" type="checkbox" checked class="w-4 h-4 rounded accent-sky-500" />
+            <span>Бусад хэрэглэгчдээс нэргүй дэмжлэгийн үг хүлээн авах</span>
+          </label>
+
+          <button type="submit" class="px-6 py-3 rounded-2xl text-sm font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-950/60 transition cursor-pointer">
+            ✉ Нэргүй Захидал Илгээх (+15 оноо)
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5 & 6: ANONYMOUS LETTERS BY SEPARATE TOPIC TABS & SECTIONS
+         Each of the 6 topics is clearly separated and filterable
+         ===================================================================== -->
+    <section id="letters-feed-section" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Нэргүй Захидлууд</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+            Сэдэв Тус Бүрээр Ялгагдсан Захидлууд
+          </h2>
+        </div>
+
+        <!-- Search within letters -->
+        <div class="w-full sm:w-72">
+          <input id="letterSearchInput" type="search" placeholder="Захидлаас түлхүүр үг хайх..." class="studio-input w-full rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
+        </div>
+      </div>
+
+      <!-- Topic Tabs Bar (All + 6 Separate Topics) -->
+      <div id="topicTabsBar" class="flex items-center gap-2 overflow-x-auto pb-2">
+        <button type="button" data-topic="all" class="topic-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 transition cursor-pointer">
+          Бүх сэдэв (<span id="count-all">0</span>)
+        </button>
+        <button type="button" data-topic="family" class="topic-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-[var(--text-secondary)] hover:text-sky-300 transition cursor-pointer">
+          Гэр бүл (<span id="count-family">0</span>)
+        </button>
+        <button type="button" data-topic="love" class="topic-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-[var(--text-secondary)] hover:text-sky-300 transition cursor-pointer">
+          Хайр (<span id="count-love">0</span>)
+        </button>
+        <button type="button" data-topic="school" class="topic-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-[var(--text-secondary)] hover:text-sky-300 transition cursor-pointer">
+          Сургууль (<span id="count-school">0</span>)
+        </button>
+        <button type="button" data-topic="work" class="topic-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-[var(--text-secondary)] hover:text-sky-300 transition cursor-pointer">
+          Ажил &amp; Нийгэм (<span id="count-work">0</span>)
+        </button>
+        <button type="button" data-topic="mental" class="topic-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-[var(--text-secondary)] hover:text-sky-300 transition cursor-pointer">
+          Сэтгэл зүй (<span id="count-mental">0</span>)
+        </button>
+        <button type="button" data-topic="other" class="topic-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-[var(--text-secondary)] hover:text-sky-300 transition cursor-pointer">
+          Бусад (<span id="count-other">0</span>)
+        </button>
+      </div>
+
+      <!-- Active Filtered Letters Grid -->
+      <div id="lettersContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- Dedicated Separate Topic Sections Overview (6 distinct blocks) -->
+      <div class="pt-4 space-y-4">
+        <h3 class="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+          6 Төрлийн Асуудлын Тусдаа Булангууд
+        </h3>
+        <div id="separateTopicSectionsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7: SUGGESTIONS, FEEDBACK & POINTS SYSTEM ("САНАЛ ХҮСЭЛТ & ОНОО")
+         ===================================================================== -->
+    <section id="feedback-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Points & Usage Scoreboard (Left 5 cols) -->
+      <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Онооны Систем</span>
+            <h2 class="text-xl font-bold text-[var(--text-primary)]">Хэрэглээний Оноо &amp; Түвшин</h2>
+          </div>
+          <div class="text-right">
+            <div id="dashboardPointsValue" class="text-2xl sm:text-3xl font-extrabold text-sky-400">25</div>
+            <div class="text-[11px] text-[var(--text-secondary)]">нийт оноо</div>
+          </div>
+        </div>
+
+        <!-- Level Progress Bar -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-medium">
+            <span id="userRankTitle" class="text-amber-300">Түвшин 1: Сонсогч</span>
+            <span id="nextLevelHint" class="text-[var(--text-secondary)]">Дараагийн түвшинд 25 оноо</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--bg-input)] overflow-hidden border border-[var(--border-subtle)]">
+            <div id="pointsProgressBar" class="h-full bg-gradient-to-r from-sky-400 to-blue-600 transition-all duration-500" style="width: 50%;"></div>
+          </div>
+        </div>
+
+        <!-- How Points Work -->
+        <div class="rounded-2xl bg-[var(--bg-input)] border border-[var(--border-subtle)] p-4 space-y-2.5 text-xs">
+          <div class="font-bold text-[var(--text-primary)]">Оноо хэрхэн авах вэ?</div>
+          <div class="flex justify-between text-[var(--text-secondary)]">
+            <span>Нэргүй захидал бичих</span>
+            <span class="font-semibold text-emerald-400">+15 оноо</span>
+          </div>
+          <div class="flex justify-between text-[var(--text-secondary)]">
+            <span>Бусдад дэмжлэгийн үг илгээх</span>
+            <span class="font-semibold text-emerald-400">+10 оноо</span>
+          </div>
+          <div class="flex justify-between text-[var(--text-secondary)]">
+            <span>Санал хүсэлт илгээх</span>
+            <span class="font-semibold text-emerald-400">+20 оноо</span>
+          </div>
+          <div class="flex justify-between text-[var(--text-secondary)]">
+            <span>Нөүтбүүк / Гэрэл дуу синк хийх</span>
+            <span class="font-semibold text-sky-400">+5 оноо</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggestions & Feedback Form + Recent Submissions (Right 7 cols) -->
+      <div class="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-5">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Санал Хүсэлт</span>
+          <h2 class="text-xl font-bold text-[var(--text-primary)]">
+            Сайжруулах Санал &amp; Хүсэлт Илгээх (+20 оноо)
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">
+            Вэбсайтын загвар, сэдэв, гэрэл дууны тохиргоо эсвэл шинэ боломжийн талаар саналаа хуваалцаарай.
+          </p>
+        </div>
+
+        <form id="suggestionForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="suggestionCategory" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
+                Саналын чиглэл
+              </label>
+              <select id="suggestionCategory" class="studio-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                <option value="Дизайн &amp; Өнгө (Хар Хөх / Light)">Дизайн &amp; Өнгө</option>
+                <option value="Гэрэл, Дуу &amp; Нөүтбүүк Синк">Гэрэл, Дуу &amp; Нөүтбүүк Синк</option>
+                <option value="Захидлын Сэдэв &amp; Аюулгүй Байдал">Захидлын Сэдэв &amp; Аюулгүй Байдал</option>
+                <option value="Шинэ Боломж / Санал">Шинэ Боломж / Санал</option>
+              </select>
+            </div>
+            <div>
+              <label for="suggestionRating" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
+                Үнэлгээ (1–5 од)
+              </label>
+              <select id="suggestionRating" class="studio-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                <option value="5">★★★★★ (5 / 5 — Маш сайн)</option>
+                <option value="4">★★★★☆ (4 / 5 — Сайн)</option>
+                <option value="3">★★★☆☆ (3 / 5 — Дунд)</option>
+                <option value="2">★★☆☆☆ (2 / 5 — Сайжруулах)</option>
+                <option value="1">★☆☆☆☆ (1 / 5)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="suggestionText" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
+              Таны санал хүсэлт *
+            </label>
+            <textarea id="suggestionText" rows="3" required maxlength="600" placeholder="Жишээ нь: Шөнийн цагаар дууны аяыг автоматаар зөөлрүүлдэг байвал зүгээр..." class="studio-input w-full rounded-xl p-3.5 text-sm"></textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-md transition cursor-pointer">
+              Санал Хүсэлт Илгээх (+20 оноо)
+            </button>
+          </div>
+        </form>
+
+        <!-- Submitted Suggestions Feed -->
+        <div class="border-t border-[var(--border-subtle)] pt-4 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+            Илгээгдсэн Санал Хүсэлтүүд
+          </h3>
+          <div id="suggestionsList" class="space-y-2.5 max-h-56 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="border-t border-[var(--border-subtle)] mt-14 py-8 bg-[var(--bg-primary)]/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-secondary)]">
+      <div>
+        <strong class="text-[var(--text-primary)]">Сонсогдоогүй хүмүүсийн дуу хоолой</strong> — Хар &amp; Гүн Хөх Орон Зай
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <span>Google • Facebook • iCloud</span>
+        <span>•</span>
+        <span>6 Сэдэвт Захидал &amp; Санал Оноо</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: LOGIN MODAL (GOOGLE / FACEBOOK / ICLOUD)
+       ===================================================================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 relative animate-fade-in">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Нэвтрэх Хэсэг</span>
+          <h3 class="text-xl font-bold text-[var(--text-primary)] mt-0.5">Бүртгэлээр Нэвтрэх</h3>
+          <p class="text-xs text-[var(--text-secondary)] mt-1">
+            Google, Facebook эсвэл iCloud сонгон нэвтэрч оноогоо хадгална уу (захидал бичих үед нэр автоматаар нууцлагдсан хэвээр үлдэнэ).
+          </p>
+        </div>
+        <button id="closeAuthModalBtn" type="button" class="p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/5 cursor-pointer" aria-label="Хаах">
+          ✕
+        </button>
+      </div>
+
+      <!-- Active Session Box (shown if already signed in) -->
+      <div id="activeSessionBox" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs text-emerald-300 font-semibold">Нэвтэрсэн төлөв идэвхтэй</div>
+            <div id="modalSignedInUser" class="text-sm font-bold text-[var(--text-primary)]"></div>
+          </div>
+          <button id="signOutBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-400/30 hover:bg-rose-500/30 transition cursor-pointer">
+            Гарах
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Alias / Email input for realistic sign-in preview -->
+      <div class="space-y-3">
+        <div>
+          <label for="authDisplayName" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
+            Харагдах нэр / Хэрэглэгчийн нэр (заавал биш)
+          </label>
+          <input id="authDisplayName" type="text" placeholder="Жишээ нь: Амар, Тэмүүлэн эсвэл хоосон орхиж болно" class="studio-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <button type="button" data-provider="Google" class="auth-provider-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-white text-slate-900 font-semibold text-sm hover:bg-slate-100 transition cursor-pointer shadow">
+          <span class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center">G</span>
+            <span>Google-ээр нэвтрэх</span>
+          </span>
+          <span class="text-xs text-slate-500">OAuth</span>
+        </button>
+
+        <button type="button" data-provider="Facebook" class="auth-provider-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-[#1877F2] text-white font-semibold text-sm hover:bg-[#166fe5] transition cursor-pointer shadow">
+          <span class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-white/20 font-bold text-xs flex items-center justify-center">f</span>
+            <span>Facebook-ээр нэвтрэх</span>
+          </span>
+          <span class="text-xs text-blue-100">Meta</span>
+        </button>
+
+        <button type="button" data-provider="iCloud" class="auth-provider-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-gradient-to-r from-slate-800 to-sky-950 border border-sky-400/35 text-white font-semibold text-sm hover:border-sky-400 transition cursor-pointer shadow">
+          <span class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-sky-400/20 text-sky-300 font-bold text-xs flex items-center justify-center">☁</span>
+            <span>iCloud-аар нэвтрэх</span>
+          </span>
+          <span class="text-xs text-sky-300">Apple ID</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: SUPPORT REPLY MODAL FOR ANONYMOUS LETTERS
+       ===================================================================== -->
+  <div id="supportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 space-y-4 animate-fade-in">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Нэргүй Дэмжлэг (+10 оноо)</span>
+          <h3 id="supportModalLetterTitle" class="text-lg font-bold text-[var(--text-primary)] mt-0.5">Захидалд хариу бичих</h3>
+        </div>
+        <button id="closeSupportModalBtn" type="button" class="p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer">✕</button>
+      </div>
+
+      <p id="supportModalLetterExcerpt" class="text-xs text-[var(--text-secondary)] bg-[var(--bg-input)] p-3.5 rounded-2xl border border-[var(--border-subtle)] line-clamp-3"></p>
+
+      <form id="supportReplyForm" class="space-y-3">
+        <textarea id="supportReplyInput" rows="3" required maxlength="400" placeholder="Урам зориг, ойлголцол эсвэл зөөлөн дэмжлэгийн үг бичээрэй..." class="studio-input w-full rounded-xl p-3 text-sm"></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="cancelSupportBtn" class="px-4 py-2 rounded-xl text-xs font-semibold glass-panel cursor-pointer">Болих</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition cursor-pointer">
+            Дэмжлэг Илгээх (+10 оноо)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SCRIPT (STATE, WEB AUDIO ENGINE, UI RENDERERS)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------------
+      // 1. CATEGORY DEFINITIONS (6 DISTINCT TOPICS)
+      // -----------------------------------------------------------------------
+      const CATEGORIES = {
+        family: {
+          key: 'family',
+          label: 'Гэр бүлийн асуудал',
+          shortLabel: 'Гэр бүл',
+          badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
+          desc: 'Аав ээж, ах дүүс, гэр бүлийн харилцаа, ойлголцол ба хүлээлт.',
+        },
+        love: {
+          key: 'love',
+          label: 'Хайрын асуудал',
+          shortLabel: 'Хайр',
+          badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
+          desc: 'Хайр дурлал, итгэлцэл, салах ёс, чимээгүй хүлээлт.',
+        },
+        school: {
+          key: 'school',
+          label: 'Сургуулийн асуудал',
+          shortLabel: 'Сургууль',
+          badgeClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30',
+          desc: 'Хичээл, шалгалт, анги хамт олон, багш нарын дарамт ба сурах орчин.',
+        },
+        work: {
+          key: 'work',
+          label: 'Ажлын ба нийгмийн асуудал',
+          shortLabel: 'Ажил & Нийгэм',
+          badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+          desc: 'Ажлын ачаалал, цалин хөлс, нийгмийн тэгш бус байдал ба ирээдүй.',
+        },
+        mental: {
+          key: 'mental',
+          label: 'Сэтгэл зүй ба ганцаардал',
+          shortLabel: 'Сэтгэл зүй',
+          badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
+          desc: 'Түгшүүр, ядаргаа, дотоод ганцаардал ба сэтгэл зүйн амар амгалан.',
+        },
+        other: {
+          key: 'other',
+          label: 'Бусад асуудал',
+          shortLabel: 'Бусад',
+          badgeClass: 'bg-blue-500/15 text-blue-300 border-blue-400/30',
+          desc: 'Бусад ангилалд багтахгүй ч хуваалцахыг хүссэн бүх захидал.',
+        },
+      };
+
+      // -----------------------------------------------------------------------
+      // 2. INITIAL SAMPLE LETTERS ACROSS ALL 6 CATEGORIES
+      // -----------------------------------------------------------------------
+      const INITIAL_LETTERS = [
+        {
+          id: 'ltr-101',
+          category: 'family',
+          alias: 'Гэрийн бага нь',
+          mood: 'Хариулт хайж байна 💭',
+          title: 'Гэр доторх чимээгүй хүлээлт',
+          body: 'Манай гэрийнхэн намайг үргэлж хүчтэй, бүх зүйлийг өөрөө зохицуулж чаддаг гэж боддог. Заримдаа би ч бас ядарч, хэн нэгэнд түшиглэмээр санагддаг ч санаа зовоох вий гээд инээмсэглээд өнгөрдөг.',
+          createdAt: '2 цагийн өмнө',
+          supports: 9,
+          replies: ['Чи ганцаараа биш шүү, өөрийгөө ч бас хайрлаарай.', 'Заримдаа сул дорой байх нь хэвийн зүйл.'],
+        },
+        {
+          id: 'ltr-102',
+          category: 'love',
+          alias: 'Шөнийн зурвас',
+          mood: 'Ганцаардмал 🌙',
+          title: 'Хэлж амжаагүй үлдсэн үгс',
+          body: 'Чамтай хамт байх үед бүх зүйл хялбар санагддаг байсан. Одоо холдоод удаж байгаа ч зарим дуу сонсох эсвэл бороо ороход чамайг санасаар л байна.',
+          createdAt: '5 цагийн өмнө',
+          supports: 14,
+          replies: ['Цаг хугацаа зөөлөн эмчилдэг, өөртөө цаг гаргаарай.'],
+        },
+        {
+          id: 'ltr-103',
+          category: 'school',
+          alias: 'Арын суудал',
+          mood: 'Хүнд байна 😔',
+          title: 'Шалгалт ба өөрийгөө голох мэдрэмж',
+          body: 'Бусад нь бүгдийг амархан ойлгоод байгаа юм шиг, харин би хоцроод байгаа юм шиг санагддаг. Хичээлдээ дуртай ч өөртөө итгэх итгэл улам багасаад байна.',
+          createdAt: 'Өчигдөр',
+          supports: 11,
+          replies: ['Хүн бүрийн сурах хурд өөр. Өөрийгөө бусадтай бүү харьцуулаарай.'],
+        },
+        {
+          id: 'ltr-104',
+          category: 'work',
+          alias: 'Цагийн хуваарь',
+          mood: 'Хөнгөрөхийг хүсэж байна 🌊',
+          title: 'Ажлын дараах хоосон мэдрэмж',
+          body: 'Өдөржин дэлгэцийн өмнө сууж, олон хүнтэй харьцдаг ч орой гэртээ ирэхэд яагаад ч юм хэн ч намайг сонсоогүй юм шиг хоосон оргидог.',
+          createdAt: 'Өчигдөр',
+          supports: 8,
+          replies: ['Ажлаа дуусахад утас, дэлгэцээ хэсэг хойш тавиад гүн амьсгалаарай.'],
+        },
+        {
+          id: 'ltr-105',
+          category: 'mental',
+          alias: 'Гүн хөх шөнө',
+          mood: 'Ганцаардмал 🌙',
+          title: 'Олон хүний дунд ганцаардах нь',
+          body: 'Эргэн тойронд олон хүн байвч дотор минь нэг л хоосон орон зай үлддэг. Энд нэргүй ч гэсэн хэн нэгэн уншиж байгааг мэдрэх нь бага зэрэг тайвшруулж байна.',
+          createdAt: '2 өдрийн өмнө',
+          supports: 19,
+          replies: ['Бид энд таны үгийг уншиж, дэмжиж байна.'],
+        },
+        {
+          id: 'ltr-106',
+          category: 'other',
+          alias: 'Нэргүй зорчигч',
+          mood: 'Итгэл найдвар ✨',
+          title: 'Шинэ эхлэлийн өмнөх догдлол ба айдас',
+          body: 'Яг юу болохыг мэдэхгүй ч шинэ алхам хийх гэж байна. Айдас байгаа ч бас жижигхэн гэрэл харагдаж байгаа шиг санагдаж байна.',
+          createdAt: '3 өдрийн өмнө',
+          supports: 7,
+          replies: ['Шинэ эхлэл бүхэн зориг шаарддаг. Амжилт хүсье!'],
+        },
+      ];
+
+      const INITIAL_SUGGESTIONS = [
+        {
+          id: 'sug-1',
+          category: 'Дизайн & Өнгө (Хар Хөх / Light)',
+          rating: 5,
+          text: 'Хар ба гүн хөх өнгө нь шөнийн цагаар нүдэнд маш амар байна.',
+          time: 'Саяхан',
+        },
+        {
+          id: 'sug-2',
+          category: 'Гэрэл, Дуу & Нөүтбүүк Синк',
+          rating: 5,
+          text: 'Гэрэл болон дууны гулсагчийг нөүтбүүкийн төлөвтэй хамт харж болдог нь эвтэйхэн юм.',
+          time: '1 цагийн өмнө',
+        },
+      ];
+
+      // -----------------------------------------------------------------------
+      // 3. APPLICATION STATE
+      // -----------------------------------------------------------------------
+      const state = {
+        user: null, // { provider: 'Google' | 'Facebook' | 'iCloud', name: string }
+        theme: 'dark', // 'dark' | 'light' | 'warm'
+        brightness: 85, // 15 - 100
+        volume: 65, // 0 - 100
+        muted: false,
+        activeTopic: 'all',
+        searchQuery: '',
+        points: 25,
+        letters: [...INITIAL_LETTERS],
+        suggestions: [...INITIAL_SUGGESTIONS],
+        activeSupportLetterId: null,
+        lastSyncTime: 'Дөнгөж сая',
+      };
+
+      // -----------------------------------------------------------------------
+      // 4. WEB AUDIO API SOUND ENGINE (CHIME & AMBIENT SOUNDSCAPE)
+      // -----------------------------------------------------------------------
+      const audioEngine = {
+        ctx: null,
+        ambientRunning: false,
+        ambientNodes: [],
+        track: 'ocean',
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+
+        effectiveVolume() {
+          if (state.muted) return 0;
+          return Math.max(0, Math.min(1, state.volume / 100));
+        },
+
+        playChime(freq = 528, duration = 0.45) {
+          const vol = this.effectiveVolume();
+          if (vol <= 0.005) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          try {
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.14 * vol, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(now);
+            osc.stop(now + duration + 0.03);
+          } catch (err) {
+            // Audio playback restricted before user gesture
+          }
+        },
+
+        stopAmbient() {
+          this.ambientNodes.forEach((node) => {
+            try {
+              if (typeof node.stop === 'function') node.stop();
+              if (typeof node.disconnect === 'function') node.disconnect();
+            } catch (_) {}
+          });
+          this.ambientNodes = [];
+          this.ambientRunning = false;
+          updateSoundscapeUI();
+        },
+
+        startAmbient(trackName = this.track) {
+          this.stopAmbient();
+          this.track = trackName;
+          const ctx = this.ensureContext();
+          if (!ctx) {
+            showToast('Таны хөтөч дээр Web Audio дэмжигдсэнгүй.');
+            return;
+          }
+
+          try {
+            const masterGain = ctx.createGain();
+            const vol = this.effectiveVolume();
+            masterGain.gain.setValueAtTime(0.12 * vol, ctx.currentTime);
+            masterGain.connect(ctx.destination);
+            this.ambientNodes.push(masterGain);
+
+            if (trackName === 'meditation') {
+              // Gentle 432Hz + 216Hz harmonic pad
+              [216, 432].forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                g.gain.setValueAtTime(idx === 0 ? 0.55 : 0.35, ctx.currentTime);
+                osc.connect(g);
+                g.connect(masterGain);
+                osc.start();
+                this.ambientNodes.push(osc, g);
+              });
+            } else {
+              // Filtered pink/brown-like noise for ocean wave or soft rain
+              const bufferSize = ctx.sampleRate * 3;
+              const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+              const data = buffer.getChannelData(0);
+              let lastOut = 0.0;
+              for (let i = 0; i < bufferSize; i++) {
+                const white = Math.random() * 2 - 1;
+                data[i] = (lastOut + 0.03 * white) / 1.03;
+                lastOut = data[i];
+                data[i] *= 2.8;
+              }
+
+              const noise = ctx.createBufferSource();
+              noise.buffer = buffer;
+              noise.loop = true;
+
+              const filter = ctx.createBiquadFilter();
+              filter.type = trackName === 'rain' ? 'bandpass' : 'lowpass';
+              filter.frequency.setValueAtTime(trackName === 'rain' ? 950 : 340, ctx.currentTime);
+              filter.Q.setValueAtTime(trackName === 'rain' ? 0.8 : 0.5, ctx.currentTime);
+
+              noise.connect(filter);
+              filter.connect(masterGain);
+              noise.start();
+              this.ambientNodes.push(noise, filter);
+            }
+
+            this.ambientRunning = true;
+            updateSoundscapeUI();
+          } catch (err) {
+            showToast('Дуу эхлүүлэхэд алдаа гарлаа.');
+          }
+        },
+
+        syncVolumeToAmbient() {
+          if (!this.ambientRunning || !this.ambientNodes.length || !this.ctx) return;
+          const masterGain = this.ambientNodes[0];
+          try {
+            masterGain.gain.setTargetAtTime(0.12 * this.effectiveVolume(), this.ctx.currentTime, 0.08);
+          } catch (_) {}
+        },
+      };
+
+      // -----------------------------------------------------------------------
+      // 5. TOAST NOTIFICATION HELPER
+      // -----------------------------------------------------------------------
+      function showToast(message) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        toast.className =
+          'pointer-events-auto glass-panel rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium text-[var(--text-primary)] border-sky-400/40 shadow-xl flex items-center gap-2.5 animate-fade-in';
+        toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span><span>${escapeHtml(message)}</span>`;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(6px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 3000);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // -----------------------------------------------------------------------
+      // 6. POINTS & RANK SYSTEM
+      // -----------------------------------------------------------------------
+      function awardPoints(amount, reasonLabel) {
+        state.points += amount;
+        if (reasonLabel) {
+          showToast(`${reasonLabel} (+${amount} оноо)`);
+        }
+        renderPointsUI();
+      }
+
+      function renderPointsUI() {
+        const headerPts = document.getElementById('headerPointsValue');
+        const dashPts = document.getElementById('dashboardPointsValue');
+        const rankEl = document.getElementById('userRankTitle');
+        const hintEl = document.getElementById('nextLevelHint');
+        const barEl = document.getElementById('pointsProgressBar');
+
+        if (headerPts) headerPts.textContent = String(state.points);
+        if (dashPts) dashPts.textContent = String(state.points);
+
+        const levelSpan = 50;
+        const level = Math.floor(state.points / levelSpan) + 1;
+        const progressInLevel = state.points % levelSpan;
+        const remaining = levelSpan - progressInLevel;
+        const pct = Math.max(8, Math.min(100, Math.round((progressInLevel / levelSpan) * 100)));
+
+        const rankNames = ['Сонсогч', 'Ойлгогч', 'Гэрлийн Элч', 'Дуу Хоолойн Түнш', 'Мэргэн Сэтгэлтэн'];
+        const rankName = rankNames[Math.min(rankNames.length - 1, level - 1)];
+
+        if (rankEl) rankEl.textContent = `Түвшин ${level}: ${rankName}`;
+        if (hintEl) hintEl.textContent = `Дараагийн түвшинд ${remaining} оноо`;
+        if (barEl) barEl.style.width = `${pct}%`;
+      }
+
+      // -----------------------------------------------------------------------
+      // 7. THEME, BRIGHTNESS, VOLUME & NOTEBOOK SYNC UI
+      // -----------------------------------------------------------------------
+      function applyTheme(mode) {
+        state.theme = mode;
+        document.body.classList.remove('theme-dark', 'theme-light', 'theme-warm');
+        document.body.classList.add(`theme-${mode}`);
+
+        const labelMap = {
+          dark: 'Хар & Гүн Хөх (Dark Blue)',
+          light: 'Light Mode (Цайвар)',
+          warm: 'Дулаан Шөнө (Warm)',
+        };
+
+        const activeLabel = document.getElementById('activeThemeLabel');
+        if (activeLabel) activeLabel.textContent = labelMap[mode] || labelMap.dark;
+
+        document.querySelectorAll('.theme-mode-btn').forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-theme-mode') === mode;
+          btn.className = isCurrent
+            ? 'theme-mode-btn py-2.5 px-2 rounded-xl text-xs font-semibold border border-sky-400 bg-sky-500/20 text-sky-300 transition cursor-pointer'
+            : 'theme-mode-btn py-2.5 px-2 rounded-xl text-xs font-semibold border border-[var(--border-subtle)] bg-[var(--bg-input)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer';
+        });
+
+        updateNotebookSyncPanel();
+      }
+
+      function applyBrightness(val) {
+        const clamped = Math.max(15, Math.min(100, Number(val) || 85));
+        state.brightness = clamped;
+
+        const slider = document.getElementById('brightnessSlider');
+        const badge = document.getElementById('brightnessPercentBadge');
+        const overlay = document.getElementById('brightnessOverlay');
+
+        if (slider) slider.value = String(clamped);
+        if (badge) badge.textContent = `${clamped}%`;
+
+        // At 100% brightness -> overlay opacity 0; at 15% brightness -> overlay opacity ~0.68
+        if (overlay) {
+          const dimOpacity = ((100 - clamped) / 100) * 0.78;
+          overlay.style.opacity = dimOpacity.toFixed(3);
+        }
+
+        updateNotebookSyncPanel();
+      }
+
+      function applyVolume(val, playFeedback = false) {
+        const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+        state.volume = clamped;
+        if (clamped > 0 && state.muted) {
+          state.muted = false;
+        }
+
+        const slider = document.getElementById('volumeSlider');
+        const badge = document.getElementById('volumePercentBadge');
+        const subtext = document.getElementById('volumeStatusSubtext');
+
+        if (slider) slider.value = String(clamped);
+        const displayVal = state.muted ? 0 : clamped;
+        if (badge) badge.textContent = state.muted ? 'Хаалттай' : `${displayVal}%`;
+        if (subtext) {
+          subtext.textContent = state.muted || displayVal === 0 ? 'Дуу унтраагдсан' : 'Ая, мэдэгдэл ба видеоны дуу';
+        }
+
+        audioEngine.syncVolumeToAmbient();
+        if (playFeedback && !state.muted && clamped > 0) {
+          audioEngine.playChime(440 + clamped * 2.2, 0.22);
+        }
+
+        updateNotebookSyncPanel();
+      }
+
+      function toggleMute() {
+        state.muted = !state.muted;
+        applyVolume(state.volume, false);
+        showToast(state.muted ? 'Дуу хаагдлаа' : `Дуу нээгдлээ (${state.volume}%)`);
+      }
+
+      function updateSoundscapeUI() {
+        const btn = document.getElementById('toggleSoundscapeBtn');
+        const wave = document.getElementById('soundscapeWave');
+        const titleEl = document.getElementById('soundscapeTitle');
+
+        const titles = {
+          ocean: 'Шөнийн Гүн Хөх Давалгаа',
+          rain: 'Зөөлөн Борооны Дуу',
+          meditation: 'Гүн Амьсгал (432Hz Ая)',
+        };
+        if (titleEl) titleEl.textContent = titles[audioEngine.track] || titles.ocean;
+
+        if (btn) {
+          btn.textContent = audioEngine.ambientRunning ? '❚❚ Зогсоох' : '▶ Дуу тоглуулах';
+        }
+        if (wave) {
+          if (audioEngine.ambientRunning && !state.muted) {
+            wave.classList.add('wave-active');
+          } else {
+            wave.classList.remove('wave-active');
+          }
+        }
+      }
+
+      function updateNotebookSyncPanel() {
+        const brightEl = document.getElementById('syncBrightnessText');
+        const volEl = document.getElementById('syncVolumeText');
+        const userEl = document.getElementById('syncUserText');
+        const timeEl = document.getElementById('syncLastUpdated');
+
+        const themeShort = state.theme === 'light' ? 'Light' : state.theme === 'warm' ? 'Дулаан' : 'Хар Хөх';
+        if (brightEl) brightEl.textContent = `${state.brightness}% • ${themeShort}`;
+
+        const effectivePct = state.muted ? 0 : state.volume;
+        if (volEl) volEl.textContent = state.muted ? '0% • Хаалттай' : `${effectivePct}% • Идэвхтэй`;
+
+        if (userEl) {
+          userEl.textContent = state.user ? `${state.user.name} (${state.user.provider})` : 'Зочин (Нэргүй горим)';
+        }
+        if (timeEl) {
+          timeEl.textContent = `Синк: ${state.lastSyncTime}`;
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 8. AUTHENTICATION MODAL (GOOGLE / FACEBOOK / ICLOUD)
+      // -----------------------------------------------------------------------
+      function openAuthModal() {
+        const modal = document.getElementById('authModal');
+        const activeBox = document.getElementById('activeSessionBox');
+        const modalUser = document.getElementById('modalSignedInUser');
+
+        if (state.user) {
+          activeBox.classList.remove('hidden');
+          modalUser.textContent = `${state.user.name} — ${state.user.provider}`;
+        } else {
+          activeBox.classList.add('hidden');
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeAuthModal() {
+        const modal = document.getElementById('authModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function loginWithProvider(provider) {
+        const customInput = document.getElementById('authDisplayName');
+        const typedName = (customInput && customInput.value.trim()) || `${provider} Хэрэглэгч`;
+
+        state.user = {
+          provider,
+          name: typedName,
+        };
+
+        const btnLabel = document.getElementById('authBtnLabel');
+        const dot = document.getElementById('authProviderDot');
+        if (btnLabel) btnLabel.textContent = `${provider}: ${typedName}`;
+        if (dot) dot.classList.remove('hidden');
+
+        updateNotebookSyncPanel();
+        closeAuthModal();
+        audioEngine.playChime(659.25, 0.35);
+        showToast(`${provider}-ээр амжилттай нэвтэрлээ (${typedName})`);
+      }
+
+      function signOutUser() {
+        state.user = null;
+        const btnLabel = document.getElementById('authBtnLabel');
+        const dot = document.getElementById('authProviderDot');
+        if (btnLabel) btnLabel.textContent = 'Нэвтрэх';
+        if (dot) dot.classList.add('hidden');
+
+        updateNotebookSyncPanel();
+        closeAuthModal();
+        showToast('Бүртгэлээс гарлаа.');
+      }
+
+      // -----------------------------------------------------------------------
+      // 9. ANONYMOUS LETTERS RENDERING, TOPIC TABS & SUPPORT REPLIES
+      // -----------------------------------------------------------------------
+      function updateCategoryCounts() {
+        const counts = {
+          all: state.letters.length,
+          family: 0,
+          love: 0,
+          school: 0,
+          work: 0,
+          mental: 0,
+          other: 0,
+        };
+
+        state.letters.forEach((l) => {
+          if (counts[l.category] !== undefined) {
+            counts[l.category] += 1;
+          }
+        });
+
+        Object.keys(counts).forEach((key) => {
+          const el = document.getElementById(`count-${key}`);
+          if (el) el.textContent = String(counts[key]);
+        });
+      }
+
+      function renderLettersFeed() {
+        updateCategoryCounts();
+
+        const container = document.getElementById('lettersContainer');
+        if (!container) return;
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = state.letters.filter((item) => {
+          const matchesTopic = state.activeTopic === 'all' || item.category === state.activeTopic;
+          const matchesQuery =
+            !q ||
+            item.title.toLowerCase().includes(q) ||
+            item.body.toLowerCase().includes(q) ||
+            item.alias.toLowerCase().includes(q);
+          return matchesTopic && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full glass-panel rounded-2xl p-8 text-center space-y-2">
+              <div class="text-sm font-semibold text-[var(--text-primary)]">Тохирох нэргүй захидал олдсонгүй</div>
+              <p class="text-xs text-[var(--text-secondary)]">Өөр сэдэв сонгох эсвэл дээрх маягтаар шинэ нэргүй захидал бичээрэй.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((item) => {
+            const cat = CATEGORIES[item.category] || CATEGORIES.other;
+            const repliesHtml =
+              item.replies && item.replies.length
+                ? `
+                <div class="mt-3 pt-3 border-t border-[var(--border-subtle)] space-y-1.5">
+                  <div class="text-[11px] font-semibold text-sky-400">Дэмжлэгийн хариунууд (${item.replies.length}):</div>
+                  ${item.replies
+                    .map(
+                      (rep) =>
+                        `<p class="text-xs text-[var(--text-secondary)] bg-[var(--bg-input)] px-3 py-2 rounded-xl border border-[var(--border-subtle)]">“${escapeHtml(rep)}”</p>`
+                    )
+                    .join('')}
+                </div>`
+                : '';
+
+            return `
+              <article class="letter-card glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                <div class="space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${cat.badgeClass}">
+                      ${escapeHtml(cat.label)}
+                    </span>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--bg-input)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                      ${escapeHtml(item.mood)}
+                    </span>
+                  </div>
+
+                  <h3 class="text-base font-bold text-[var(--text-primary)] leading-snug">
+                    ${escapeHtml(item.title)}
+                  </h3>
+
+                  <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed whitespace-pre-line">
+                    ${escapeHtml(item.body)}
+                  </p>
+
+                  ${repliesHtml}
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-[var(--border-subtle)] text-xs">
+                  <div class="text-[var(--text-muted)]">
+                    <span class="font-medium text-[var(--text-secondary)]">${escapeHtml(item.alias || 'Нэргүй')}</span>
+                    <span> • ${escapeHtml(item.createdAt)}</span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-like-id="${escapeHtml(item.id)}" class="like-letter-btn px-2.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25 font-semibold transition cursor-pointer">
+                      ♥ ${item.supports}
+                    </button>
+                    <button type="button" data-reply-id="${escapeHtml(item.id)}" class="reply-letter-btn px-3 py-1.5 rounded-xl bg-[var(--bg-input)] hover:border-sky-400 text-[var(--text-primary)] border border-[var(--border-subtle)] font-semibold transition cursor-pointer">
+                      Дэмжлэг бичих
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      // Renders 6 separate topic boxes so each issue category stands out clearly
+      function renderSeparateTopicSections() {
+        const grid = document.getElementById('separateTopicSectionsGrid');
+        if (!grid) return;
+
+        grid.innerHTML = Object.values(CATEGORIES)
+          .map((cat) => {
+            const items = state.letters.filter((l) => l.category === cat.key);
+            const latest = items[0];
+            return `
+              <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between space-y-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${cat.badgeClass}">
+                      ${escapeHtml(cat.label)}
+                    </span>
+                    <span class="text-xs font-semibold text-[var(--text-secondary)]">${items.length} захидал</span>
+                  </div>
+                  <p class="text-xs text-[var(--text-secondary)]">${escapeHtml(cat.desc)}</p>
+                  ${
+                    latest
+                      ? `<div class="p-2.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] text-xs">
+                          <div class="font-semibold text-[var(--text-primary)] truncate">${escapeHtml(latest.title)}</div>
+                          <div class="text-[var(--text-muted)] line-clamp-2 mt-0.5">${escapeHtml(latest.body)}</div>
+                        </div>`
+                      : `<div class="text-xs text-[var(--text-muted)] italic">Одоогоор захидал алга.</div>`
+                  }
+                </div>
+
+                <button type="button" data-jump-topic="${cat.key}" class="jump-topic-btn w-full py-2 rounded-xl text-xs font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-400/25 transition cursor-pointer">
+                  “${escapeHtml(cat.shortLabel)}” сэдвийг харах →
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function openSupportModal(letterId) {
+        const letter = state.letters.find((l) => l.id === letterId);
+        if (!letter) return;
+
+        state.activeSupportLetterId = letterId;
+        document.getElementById('supportModalLetterTitle').textContent = `Хариу: ${letter.title}`;
+        document.getElementById('supportModalLetterExcerpt').textContent = letter.body;
+        document.getElementById('supportReplyInput').value = '';
+
+        const modal = document.getElementById('supportModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeSupportModal() {
+        state.activeSupportLetterId = null;
+        const modal = document.getElementById('supportModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // -----------------------------------------------------------------------
+      // 10. SUGGESTIONS & FEEDBACK RENDERING
+      // -----------------------------------------------------------------------
+      function renderSuggestions() {
+        const list = document.getElementById('suggestionsList');
+        if (!list) return;
+
+        if (!state.suggestions.length) {
+          list.innerHTML = `<p class="text-xs text-[var(--text-muted)]">Санал хүсэлт хоосон байна.</p>`;
+          return;
+        }
+
+        list.innerHTML = state.suggestions
+          .map((s) => {
+            const stars = '★'.repeat(s.rating) + '☆'.repeat(Math.max(0, 5 - s.rating));
+            return `
+              <div class="p-3 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] text-xs space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-sky-300">${escapeHtml(s.category)}</span>
+                  <span class="text-amber-400 tracking-tighter">${stars}</span>
+                </div>
+                <p class="text-[var(--text-primary)]">${escapeHtml(s.text)}</p>
+                <div class="text-[10px] text-[var(--text-muted)]">${escapeHtml(s.time)}</div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // -----------------------------------------------------------------------
+      // 11. EVENT LISTENERS & INITIALIZATION
+      // -----------------------------------------------------------------------
+      function bindEvents() {
+        // Theme mode buttons
+        document.querySelectorAll('.theme-mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-theme-mode');
+            applyTheme(mode);
+            audioEngine.playChime(587.33, 0.25);
+            showToast(`Горим солигдлоо`);
+          });
+        });
+
+        // Quick header theme cycle button
+        const quickThemeBtn = document.getElementById('quickThemeBtn');
+        if (quickThemeBtn) {
+          quickThemeBtn.addEventListener('click', () => {
+            const order = ['dark', 'light', 'warm'];
+            const next = order[(order.indexOf(state.theme) + 1) % order.length];
+            applyTheme(next);
+            audioEngine.playChime(587.33, 0.25);
+          });
+        }
+
+        // Brightness slider & presets
+        const brightSlider = document.getElementById('brightnessSlider');
+        if (brightSlider) {
+          brightSlider.addEventListener('input', (e) => applyBrightness(e.target.value));
+        }
+        document.querySelectorAll('[data-brightness-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const preset = Number(btn.getAttribute('data-brightness-preset'));
+            applyBrightness(preset);
+            showToast(`Дэлгэцийн гэрэл ${preset}% боллоо`);
+          });
+        });
+
+        // Volume slider, mute toggle & chime test
+        const volSlider = document.getElementById('volumeSlider');
+        if (volSlider) {
+          volSlider.addEventListener('input', (e) => applyVolume(e.target.value, true));
+        }
+        const muteBtn = document.getElementById('muteToggleBtn');
+        if (muteBtn) {
+          muteBtn.addEventListener('click', toggleMute);
+        }
+        const playChimeBtn = document.getElementById('playTestChimeBtn');
+        if (playChimeBtn) {
+          playChimeBtn.addEventListener('click', () => {
+            if (state.muted || state.volume === 0) {
+              applyVolume(60, false);
+            }
+            audioEngine.playChime(528, 0.65);
+            showToast('Зөөлөн дохионы ая тоглууллаа');
+          });
+        }
+
+        // Notebook Sync & Test Pulse
+        const syncBtn = document.getElementById('syncNotebookBtn');
+        if (syncBtn) {
+          syncBtn.addEventListener('click', () => {
+            const now = new Date();
+            state.lastSyncTime = now.toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit' });
+            updateNotebookSyncPanel();
+            audioEngine.playChime(659.25, 0.3);
+            awardPoints(5, 'Нөүтбүүк гэрэл дуу синклэгдлээ');
+          });
+        }
+
+        const pulseBtn = document.getElementById('testLightSoundPulseBtn');
+        if (pulseBtn) {
+          pulseBtn.addEventListener('click', () => {
+            const orig = state.brightness;
+            applyBrightness(Math.max(25, orig - 25));
+            audioEngine.playChime(440, 0.3);
+            setTimeout(() => {
+              applyBrightness(orig);
+              audioEngine.playChime(660, 0.35);
+            }, 450);
+            showToast('Гэрэл & Дууны тест ажиллалаа');
+          });
+        }
+
+        // Soundscape audio controls
+        const toggleSoundBtn = document.getElementById('toggleSoundscapeBtn');
+        const trackSelect = document.getElementById('soundscapeTrackSelect');
+        if (toggleSoundBtn) {
+          toggleSoundBtn.addEventListener('click', () => {
+            if (audioEngine.ambientRunning) {
+              audioEngine.stopAmbient();
+              showToast('Тайвшруулах дуу зогслоо');
+            } else {
+              if (state.muted || state.volume === 0) {
+                applyVolume(65, false);
+              }
+              audioEngine.startAmbient(trackSelect ? trackSelect.value : 'ocean');
+              showToast('Тайвшруулах дуу тоглож эхэллээ');
+            }
+          });
+        }
+        if (trackSelect) {
+          trackSelect.addEventListener('change', (e) => {
+            audioEngine.track = e.target.value;
+            if (audioEngine.ambientRunning) {
+              audioEngine.startAmbient(e.target.value);
+            }
+            updateSoundscapeUI();
+          });
+        }
+
+        // YouTube video preset switcher
+        document.querySelectorAll('.yt-preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const vidId = btn.getAttribute('data-yt-id');
+            const vidTitle = btn.getAttribute('data-yt-title');
+            const iframe = document.getElementById('youtubeIframe');
+            const titleEl = document.getElementById('ytVideoTitle');
+            const extLink = document.getElementById('ytExternalLink');
+
+            if (iframe && vidId) {
+              iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(vidId)}?rel=0&modestbranding=1`;
+            }
+            if (titleEl && vidTitle) titleEl.textContent = vidTitle;
+            if (extLink && vidId) extLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(vidId)}`;
+
+            document.querySelectorAll('.yt-preset-btn').forEach((b) => {
+              b.className =
+                'yt-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[var(--bg-input)] text-[var(--text-secondary)] border border-[var(--border-subtle)] hover:text-sky-300 cursor-pointer';
+            });
+            btn.className =
+              'yt-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 cursor-pointer';
+            showToast('YouTube бичлэг солигдлоо');
+          });
+        });
+
+        // Auth Modal events
+        document.getElementById('openAuthModalBtn')?.addEventListener('click', openAuthModal);
+        document.getElementById('heroAuthTrigger')?.addEventListener('click', openAuthModal);
+        document.getElementById('closeAuthModalBtn')?.addEventListener('click', closeAuthModal);
+        document.getElementById('signOutBtn')?.addEventListener('click', signOutUser);
+        document.querySelectorAll('.auth-provider-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const prov = btn.getAttribute('data-provider');
+            if (prov) loginWithProvider(prov);
+          });
+        });
+
+        // Letter character counter
+        const letterBodyInput = document.getElementById('letterBody');
+        const letterCharCount = document.getElementById('letterCharCount');
+        if (letterBodyInput && letterCharCount) {
+          letterBodyInput.addEventListener('input', () => {
+            letterCharCount.textContent = `${letterBodyInput.value.length} / 1500 тэмдэгт`;
+          });
+        }
+
+        // Anonymous letter form submission
+        const letterForm = document.getElementById('anonymousLetterForm');
+        if (letterForm) {
+          letterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const category = document.getElementById('letterCategory').value;
+            const alias = document.getElementById('letterAlias').value.trim() || 'Нэргүй бичигч';
+            const mood = document.getElementById('letterMood').value;
+            const title = document.getElementById('letterTitle').value.trim();
+            const body = document.getElementById('letterBody').value.trim();
+
+            if (!title || !body) {
+              showToast('Захидлын гарчиг болон агуулгыг бөглөнө үү.');
+              return;
+            }
+
+            const newLetter = {
+              id: `ltr-${Date.now()}`,
+              category,
+              alias,
+              mood,
+              title,
+              body,
+              createdAt: 'Дөнгөж сая',
+              supports: 1,
+              replies: [],
+            };
+
+            state.letters.unshift(newLetter);
+            state.activeTopic = category;
+            syncTopicTabStyles();
+            renderLettersFeed();
+            renderSeparateTopicSections();
+
+            letterForm.reset();
+            if (letterCharCount) letterCharCount.textContent = '0 / 1500 тэмдэгт';
+
+            audioEngine.playChime(587.33, 0.35);
+            awardPoints(15, 'Нэргүй захидал нийтлэгдлээ');
+
+            document.getElementById('letters-feed-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+
+        // Topic tabs & search
+        document.querySelectorAll('.topic-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeTopic = btn.getAttribute('data-topic') || 'all';
+            syncTopicTabStyles();
+            renderLettersFeed();
+          });
+        });
+
+        const searchInput = document.getElementById('letterSearchInput');
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value || '';
+            renderLettersFeed();
+          });
+        }
+
+        // Delegated actions on letters feed (Like / Support reply)
+        const lettersContainer = document.getElementById('lettersContainer');
+        if (lettersContainer) {
+          lettersContainer.addEventListener('click', (e) => {
+            const likeBtn = e.target.closest('.like-letter-btn');
+            if (likeBtn) {
+              const id = likeBtn.getAttribute('data-like-id');
+              const letter = state.letters.find((l) => l.id === id);
+              if (letter) {
+                letter.supports += 1;
+                renderLettersFeed();
+                renderSeparateTopicSections();
+                audioEngine.playChime(528, 0.2);
+                showToast('Дэмжлэгийн зүрх илгээгдлээ ♥');
+              }
+              return;
+            }
+
+            const replyBtn = e.target.closest('.reply-letter-btn');
+            if (replyBtn) {
+              const id = replyBtn.getAttribute('data-reply-id');
+              if (id) openSupportModal(id);
+            }
+          });
+        }
+
+        // Jump from 6 separate topic boxes to filtered feed
+        const topicBoxesGrid = document.getElementById('separateTopicSectionsGrid');
+        if (topicBoxesGrid) {
+          topicBoxesGrid.addEventListener('click', (e) => {
+            const jumpBtn = e.target.closest('.jump-topic-btn');
+            if (jumpBtn) {
+              const topic = jumpBtn.getAttribute('data-jump-topic');
+              if (topic) {
+                state.activeTopic = topic;
+                syncTopicTabStyles();
+                renderLettersFeed();
+                document.getElementById('letters-feed-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            }
+          });
+        }
+
+        // Support reply modal submission
+        document.getElementById('closeSupportModalBtn')?.addEventListener('click', closeSupportModal);
+        document.getElementById('cancelSupportBtn')?.addEventListener('click', closeSupportModal);
+        document.getElementById('supportReplyForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('supportReplyInput');
+          const text = input ? input.value.trim() : '';
+          const letter = state.letters.find((l) => l.id === state.activeSupportLetterId);
+
+          if (letter && text) {
+            letter.replies.push(text);
+            letter.supports += 1;
+            closeSupportModal();
+            renderLettersFeed();
+            renderSeparateTopicSections();
+            audioEngine.playChime(659.25, 0.3);
+            awardPoints(10, 'Дэмжлэгийн үг илгээгдлээ');
+          }
+        });
+
+        // Suggestions & Feedback submission (+20 points)
+        const sugForm = document.getElementById('suggestionForm');
+        if (sugForm) {
+          sugForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const cat = document.getElementById('suggestionCategory').value;
+            const rating = Number(document.getElementById('suggestionRating').value) || 5;
+            const text = document.getElementById('suggestionText').value.trim();
+
+            if (!text) return;
+
+            state.suggestions.unshift({
+              id: `sug-${Date.now()}`,
+              category: cat,
+              rating,
+              text,
+              time: 'Дөнгөж сая',
+            });
+
+            renderSuggestions();
+            sugForm.reset();
+            audioEngine.playChime(783.99, 0.35);
+            awardPoints(20, 'Санал хүсэлт хүлээн авлаа');
+          });
+        }
+      }
+
+      function syncTopicTabStyles() {
+        document.querySelectorAll('.topic-tab-btn').forEach((btn) => {
+          const t = btn.getAttribute('data-topic');
+          const isActive = t === state.activeTopic;
+          btn.className = isActive
+            ? 'topic-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 shadow transition cursor-pointer'
+            : 'topic-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-[var(--text-secondary)] hover:text-sky-300 transition cursor-pointer';
+        });
+      }
+
+      // Boot application
+      window.addEventListener('DOMContentLoaded', () => {
+        applyTheme('dark');
+        applyBrightness(85);
+        applyVolume(65, false);
+        syncTopicTabStyles();
+        renderLettersFeed();
+        renderSeparateTopicSections();
+        renderSuggestions();
+        renderPointsUI();
+        updateNotebookSyncPanel();
+        updateSoundscapeUI();
+        bindEvents();
+      });
+    })();
+  </script>
+</body>
+</html>
